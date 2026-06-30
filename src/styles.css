@@ -1,0 +1,141 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   LIFESAVER — Brutalist productivity OS
+   Cream paper · Black ink · Lime accent · Mono headers
+   ============================================================ */
+
+@theme inline {
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-lime: var(--lime);
+  --color-lime-foreground: var(--lime-foreground);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-urgent: var(--urgent);
+  --color-warning: var(--warning);
+  --color-terminal: var(--terminal);
+  --color-terminal-foreground: var(--terminal-foreground);
+  --font-display: "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0px;
+  --paper: oklch(0.965 0.012 95);
+  --ink: oklch(0.16 0.01 270);
+  --lime: oklch(0.92 0.22 122);
+  --lime-foreground: oklch(0.16 0.01 270);
+  --urgent: oklch(0.6 0.22 25);
+  --warning: oklch(0.78 0.18 65);
+  --terminal: oklch(0.16 0.01 270);
+  --terminal-foreground: oklch(0.92 0.22 122);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: oklch(0.92 0.01 95);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.92 0.01 95);
+  --muted-foreground: oklch(0.45 0.01 270);
+  --accent: var(--lime);
+  --accent-foreground: var(--ink);
+  --destructive: var(--urgent);
+  --destructive-foreground: oklch(1 0 0);
+  --border: var(--ink);
+  --input: var(--ink);
+  --ring: var(--ink);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  body {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--ink) 6%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+  }
+  .mono, code, kbd, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Brutalist primitives */
+@utility brutal-border {
+  border: 2px solid var(--ink);
+}
+@utility brutal-shadow {
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+@utility brutal-shadow-sm {
+  box-shadow: 3px 3px 0 0 var(--ink);
+}
+@utility brutal-card {
+  background: var(--card);
+  border: 2px solid var(--ink);
+}
+@utility tag-mono {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility slash-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--urgent);
+}
+@utility slash-label-lime {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
